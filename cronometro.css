@@ -1,0 +1,264 @@
+/* ============================================================
+   VARIABLES
+   ============================================================ */
+:root {
+  --cafe-oscuro:       #d48b467a;
+  --naranja:        #ff5100;
+  --naranja-glow:   #ff5100;
+  --vino-tinto:    #8b1e1e;
+  --rojo-oscuro:      #832727;
+  --font-dig:    'Share Tech Mono', monospace;
+  --font-tit:    'Orbitron', sans-serif;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cafe-oscuro);
+  color: var(--rojo-oscuro);
+  font-family: var(--font-dig);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.seccion {
+  width: 100%;
+  max-width: 1000px;
+  padding: 30px 10px;
+  position: relative;
+}
+
+/* ============================================================
+   ETIQUETA "Web 1" (esquina)
+   ============================================================ */
+.etiqueta-web {
+  font-family: var(--font-tit);
+  font-size: 1.05rem;
+  color: var(--vino-tinto);
+  text-shadow: 0 0 8px var(--vino-tinto);
+  position: absolute;
+  top: 30px;
+  left: 10px;
+  line-height: 1.35;
+  transform: rotate(-2deg);
+}
+
+/* ============================================================
+   FILA CENTRAL (Web 1: tiempo + play)
+   ============================================================ */
+.fila-central {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.grupo-tiempo-global {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lbl-tiempo {
+  font-family: var(--font-tit);
+  font-size: 1.8rem;
+  color: var(--naranja);
+  text-shadow: 0 0 8px var(--naranja), 0 0 16px var(--naranja-glow);
+  letter-spacing: 2px;
+}
+
+/* ============================================================
+   INPUTS NUMÉRICOS
+   ============================================================ */
+.inp {
+  width: 68px;
+  background: transparent;
+  border: 2px solid var(--naranja);
+  border-radius: 6px;
+  color: var(--naranja);
+  font-family: var(--font-tit);
+  font-size: 1.6rem;
+  text-align: center;
+  padding: 4px 6px;
+  outline: none;
+  box-shadow: 0 0 8px var(--naranja), inset 0 0 6px rgba(255,34,0,.12);
+  -moz-appearance: textfield;
+}
+.inp::-webkit-outer-spin-button,
+.inp::-webkit-inner-spin-button { -webkit-appearance: none; }
+.inp:focus { box-shadow: 0 0 16px var(--naranja), inset 0 0 10px rgba(255,34,0,.2); }
+
+.inp.sm {
+  width: 50px;
+  font-size: 1.1rem;
+  padding: 3px 4px;
+}
+
+.dos-puntos {
+  font-size: 2rem;
+  color: var(--naranja);
+  text-shadow: 0 0 8px var(--naranja);
+  font-family: var(--font-tit);
+  line-height: 1;
+}
+.dos-puntos.sm { font-size: 1.3rem; }
+
+/* ============================================================
+   BOTÓN PLAY
+   ============================================================ */
+.btn-play {
+  background: transparent;
+  border: 3px solid var(--rojo-oscuro);
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+  color: var(--rojo-oscuro);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  transition: box-shadow .2s, transform .15s;
+  flex-shrink: 0;
+}
+.btn-play.grande { width: 82px; height: 82px; font-size: 1.9rem; align-self: center; }
+.btn-play:hover  { box-shadow: 0 0 16px rgba(255,255,255,.5); transform: scale(1.07); }
+.btn-play:active { transform: scale(.95); }
+.btn-play:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ============================================================
+   GRIDS
+   ============================================================ */
+.grid-2 {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.fila-web2 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   CARD DE CRONÓMETRO
+   ============================================================ */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 155px;
+}
+
+/* Tiempo encima de la pantalla (Web 2) */
+.grupo-tiempo-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lbl-tiempo-sm {
+  font-family: var(--font-tit);
+  font-size: .85rem;
+  color: var(--vino-tinto);
+  text-shadow: 0 0 5px var(--vino-tinto);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   PANTALLA LED
+   ============================================================ */
+.led {
+  font-family: var(--font-dig);
+  font-size: 2.8rem;
+  color: var(--naranja);
+  background: #0a0000;
+  border: 2px solid #330000;
+  border-radius: 10px;
+  padding: 10px 18px;
+  letter-spacing: 5px;
+  text-shadow:
+    0 0 4px var(--naranja),
+    0 0 10px var(--naranja-glow),
+    0 0 22px rgba(255,34,0,.4);
+  box-shadow:
+    0 0 10px rgba(255,34,0,.25),
+    inset 0 0 12px rgba(255,34,0,.07);
+  min-width: 155px;
+  text-align: center;
+  user-select: none;
+  transition: text-shadow .3s;
+}
+
+.led.corriendo {
+  animation: pulso 1s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%,100% {
+    text-shadow:
+      0 0 4px var(--naranja),
+      0 0 10px var(--naranja-glow),
+      0 0 22px rgba(255,34,0,.4);
+  }
+  50% {
+    text-shadow:
+      0 0 8px var(--naranja),
+      0 0 20px var(--naranja-glow),
+      0 0 40px rgba(255,34,0,.75);
+  }
+}
+
+/* ============================================================
+   MENSAJES DE ESTADO
+   ============================================================ */
+.estado { height: 48px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+/* Por defecto ambos ocultos */
+.msg-pausa, .msg-exec { display: none; font-family: var(--font-tit); font-size: .82rem; }
+
+/* Solo el que tenga .show se ve */
+.msg-pausa.show { display: block; color: var(--vino-tinto); }
+.msg-exec.show  { display: block; color: var(--naranja); text-shadow: 0 0 6px var(--naranja); }
+
+/* ============================================================
+   DIVISOR
+   ============================================================ */
+.divisor {
+  width: 100%;
+  max-width: 1000px;
+  height: 8px;
+  margin: 4px 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--vino-tinto) 0px, var(--vino-tinto) 22px,
+    transparent 22px, transparent 30px,
+    #666 30px, #666 35px,
+    transparent 35px, transparent 42px
+  );
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 620px) {
+  .led         { font-size: 2rem; min-width: 120px; letter-spacing: 4px; }
+  .etiqueta-web { position: static; transform: none; margin-bottom: 14px; display: block; }
+  .grid-2, .fila-web2 { gap: 24px; }
+}

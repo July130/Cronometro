@@ -1,11 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cronometro</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronómetros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cronometro.css" />
 </head>
 <body>
-    
+
+  <!-- ============================================================
+       WEB 1 — Un tiempo ingresado, dos cronómetros iguales
+       ============================================================ -->
+  <section class="seccion">
+    <div class="etiqueta-web">Web 1<br/>Trabajo de<br/>producto</div>
+
+    <!-- Tiempo global y botón play -->
+    <div class="fila-central">
+      <div class="grupo-tiempo-global">
+        <span class="lbl-tiempo">Tiempo.</span>
+        <input type="number" id="w1-min" class="inp" min="0" max="99" value="0" placeholder="MM" />
+        <span class="dos-puntos">:</span>
+        <input type="number" id="w1-seg" class="inp" min="0" max="59" value="0" placeholder="SS" />
+      </div>
+      <button class="btn-play" id="btn-w1" onclick="iniciarWeb1()">&#9654;</button>
+    </div>
+
+    <!-- Dos cronómetros -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="led" id="d1a">00:00</div>
+        <div class="estado">
+          <span class="msg-pausa show" id="p1a">En Pausa</span>
+          <span class="msg-exec"        id="e1a">Ejecutando...</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="led" id="d1b">00:00</div>
+        <div class="estado">
+          <span class="msg-pausa show" id="p1b">En Pausa</span>
+          <span class="msg-exec"        id="e1b">Ejecutando...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divisor -->
+  <div class="divisor"></div>
+
+  <!-- ============================================================
+       WEB 2 — Tres tiempos distintos, tres cronómetros
+       ============================================================ -->
+  <section class="seccion">
+    <div class="fila-web2">
+
+      <!-- Botón play único -->
+      <button class="btn-play grande" id="btn-w2" onclick="iniciarWeb2()">&#9654;</button>
+
+      <!-- Cronómetro 1 -->
+      <div class="card">
+        <div class="grupo-tiempo-card">
+          <span class="lbl-tiempo-sm">Tiempo.</span>
+          <input type="number" id="w2a-min" class="inp sm" min="0" max="99" value="0" placeholder="MM" />
+          <span class="dos-puntos sm">:</span>
+          <input type="number" id="w2a-seg" class="inp sm" min="0" max="59" value="30" placeholder="SS" />
+        </div>
+        <div class="led" id="d2a">00:00</div>
+        <div class="estado">
+          <span class="msg-pausa show" id="p2a">En Pausa</span>
+          <span class="msg-exec"        id="e2a">Ejecutando...</span>
+        </div>
+      </div>
+
+      <!-- Cronómetro 2 -->
+      <div class="card">
+        <div class="grupo-tiempo-card">
+          <span class="lbl-tiempo-sm">Tiempo.</span>
+          <input type="number" id="w2b-min" class="inp sm" min="0" max="99" value="1" placeholder="MM" />
+          <span class="dos-puntos sm">:</span>
+          <input type="number" id="w2b-seg" class="inp sm" min="0" max="59" value="5" placeholder="SS" />
+        </div>
+        <div class="led" id="d2b">00:00</div>
+        <div class="estado">
+          <span class="msg-pausa show" id="p2b">En Pausa</span>
+          <span class="msg-exec"        id="e2b">Ejecutando...</span>
+        </div>
+      </div>
+
+      <!-- Cronómetro 3 -->
+      <div class="card">
+        <div class="grupo-tiempo-card">
+          <span class="lbl-tiempo-sm">Tiempo.</span>
+          <input type="number" id="w2c-min" class="inp sm" min="0" max="99" value="0" placeholder="MM" />
+          <span class="dos-puntos sm">:</span>
+          <input type="number" id="w2c-seg" class="inp sm" min="0" max="59" value="50" placeholder="SS" />
+        </div>
+        <div class="led" id="d2c">00:00</div>
+        <div class="estado">
+          <span class="msg-pausa show" id="p2c">En Pausa</span>
+          <span class="msg-exec"        id="e2c">Ejecutando...</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="cronometro.js"></script>
 </body>
 </html>
